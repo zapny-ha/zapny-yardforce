@@ -90,12 +90,14 @@
           "model": "Model",
           "rain_sensor": "Rain sensor",
           "weather": "Weather",
-          "drying_time": "Drying time after rain"
+          "drying_time": "Drying time after rain",
+          "local_host": "Mower's address at home (beta log)"
         },
         "data_description": {
           "model": "The Zapny Yardforce Mower Card draws this mower.",
           "rain_sensor": "A sensor that is on when it is wet, or one that measures the amount or intensity of rain.",
-          "weather": "Waits when the current weather is rain, hail or snow. The forecast is not used."
+          "weather": "Waits when the current weather is rain, hail or snow. The forecast is not used.",
+          "local_host": "For example 192.168.1.58. Home Assistant then also tries to reach the mower directly on ports 8088 and 5000, only reads from it, and writes the result to a log. The mower is still controlled through the cloud. Empty means off. To get the log, use Download diagnostics in the menu of this integration."
         }
       }
     }

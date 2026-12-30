@@ -160,6 +160,21 @@ Integrácia nikdy neposiela obnovenie továrenských nastavení ani aktualizáci
 Na stránke integrácie zapni ladiace záznamy, zapíše sa celá komunikácia s kosačkou. Záznam
 obsahuje MAC adresu kosačky, ale nie heslo ani jeho odtlačok.
 
+### Prečo zatiaľ nefunguje lokálne ovládanie (beta)
+
+Kosačku pripojenú cez cloud možno skúšať aj v domácej sieti, aby sa zistilo, prečo tam priame
+ovládanie nefunguje. V možnostiach integrácie vyplň pole **Adresa kosačky v domácej sieti**.
+Prázdne pole znamená vypnuté.
+
+- Home Assistant potom každých 5 minút a po každej zmene, ktorú ohlási cloud, vyskúša porty
+  8088 a 5000. Počúva, opýta sa na stav a zapíše všetko, čo zachytí. Nikdy neposiela príkaz,
+  ktorý by kosačkou pohol alebo zmenil jej nastavenie.
+- Entity ďalej používajú iba cloud. Neúspešný pokus ich neovplyvní.
+- Záznam získaš cez **Nastavenia → Zariadenia a služby → Zapny Yardforce**, ⋮ pri kosačke a
+  **Stiahnuť diagnostiku**. Rovnaký text je v konfiguračnom priečinku v súbore
+  `zapny_yardforce_local_<MAC>.log`. Obsahuje IP a MAC adresu kosačky, ale nič o účte. Má
+  najviac asi 1 MB a zmaže sa spolu s kosačkou.
+
 ## Podpora
 
 - Chyby a nápady: [Issues](https://github.com/zapny-ha/zapny-yardforce/issues)

@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/zapny-ha/zapny-yardforce/issues",
   "loggers": ["custom_components.zapny_yardforce"],
   "requirements": [],
-  "version": "0.9.1"
+  "version": "0.10.0b1"
 }

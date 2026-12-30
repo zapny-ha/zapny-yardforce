@@ -90,12 +90,14 @@
           "model": "Model",
           "rain_sensor": "Dažďový senzor",
           "weather": "Počasie",
-          "drying_time": "Čas schnutia po daždi"
+          "drying_time": "Čas schnutia po daždi",
+          "local_host": "Adresa kosačky v domácej sieti (beta záznam)"
         },
         "data_description": {
           "model": "Túto kosačku kreslí karta Zapny Yardforce Mower Card.",
           "rain_sensor": "Senzor, ktorý je zapnutý, keď je mokro, alebo senzor množstva či intenzity zrážok.",
-          "weather": "Čaká, keď je aktuálne počasie dážď, krúpy alebo sneh. Predpoveď sa nepoužíva."
+          "weather": "Čaká, keď je aktuálne počasie dážď, krúpy alebo sneh. Predpoveď sa nepoužíva.",
+          "local_host": "Napríklad 192.168.1.58. Home Assistant sa potom popri cloude skúša spojiť s kosačkou aj priamo na portoch 8088 a 5000, iba z nej číta a výsledok píše do záznamu. Kosačka sa ďalej ovláda cez cloud. Prázdne pole znamená vypnuté. Záznam získate cez Stiahnuť diagnostiku v ponuke tejto integrácie."
         }
       }
     }

@@ -45,6 +45,7 @@ import voluptuous as vol
 from .const import (
     CONF_ALIAS,
     CONF_DRYING_TIME,
+    CONF_LOCAL_HOST,
     CONF_MAC,
     CONF_MODEL,
     CONF_PASSWORD_HASH,
@@ -125,6 +126,9 @@ OPTIONS_SCHEMA = vol.Schema(
         ),
     }
 )
+
+# A cloud mower may also have an address, only for the log of local attempts.
+CLOUD_OPTIONS_SCHEMA = OPTIONS_SCHEMA.extend({vol.Optional(CONF_LOCAL_HOST): cv.string})
 
 
 class MowerConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -319,6 +323,8 @@ class MowerOptionsFlow(OptionsFlowWithReload):
         """Choose the model and the entities."""
         entry = self.config_entry
         if user_input is not None:
+            if host := user_input.pop(CONF_LOCAL_HOST, "").strip():
+                user_input[CONF_LOCAL_HOST] = host
             # A name the user gave the mower stays.
             if entry.title == entry_title(entry.options):
                 self.hass.config_entries.async_update_entry(
@@ -328,6 +334,7 @@ class MowerOptionsFlow(OptionsFlowWithReload):
         return self.async_show_form(
             step_id="init",
             data_schema=self.add_suggested_values_to_schema(
-                OPTIONS_SCHEMA, entry.options
+                CLOUD_OPTIONS_SCHEMA if uses_cloud(entry) else OPTIONS_SCHEMA,
+                entry.options,
             ),
         )

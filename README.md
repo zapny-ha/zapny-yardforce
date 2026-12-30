@@ -165,6 +165,21 @@ The integration never sends a factory reset or a firmware update.
 Enable debug logging on the integration page to record all traffic with the mower. The log
 contains the mower's MAC address, but neither the password nor its hash.
 
+### Why there is no local control yet (beta)
+
+A mower connected through the cloud can also be tried on the home network, to find out why
+direct control does not work there. In the integration's options, enter the **Mower's
+address at home**. Leave the field empty to turn this off.
+
+- Home Assistant then tries ports 8088 and 5000 every 5 minutes and after each change the
+  cloud reports. It listens, asks for the state and writes down everything it hears. It
+  never sends a command that moves the mower or changes a setting.
+- The entities still use only the cloud. A failed attempt does not affect them.
+- To get the log, open **Settings > Devices & services > Zapny Yardforce**, then ⋮ next to
+  the mower and **Download diagnostics**. The same text is in the configuration folder in
+  `zapny_yardforce_local_<MAC>.log`. It contains the mower's IP and MAC address, but nothing
+  about the account. It holds at most about 1 MB and is deleted together with the mower.
+
 ## Support
 
 - Bugs and ideas: [Issues](https://github.com/zapny-ha/zapny-yardforce/issues)

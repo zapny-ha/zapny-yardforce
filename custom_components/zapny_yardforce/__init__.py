@@ -8,7 +8,13 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from .const import DOMAIN
-from .coordinator import MowerConfigEntry, MowerCoordinator, MowerRuntimeData
+from .coordinator import (
+    MowerConfigEntry,
+    MowerCoordinator,
+    MowerRuntimeData,
+    uses_cloud,
+)
+from .local_log import async_start_local_log, delete_log, log_path
 from .panel import async_hide_panel, async_setup_frontend, async_show_panel
 from .schedule import MowingSchedule, schedule_store
 
@@ -40,6 +46,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MowerConfigEntry) -> boo
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(schedule.async_run())
     await async_show_panel(hass)
+    async_start_local_log(hass, entry)
     return True
 
 
@@ -54,5 +61,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: MowerConfigEntry) -> bo
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: MowerConfigEntry) -> None:
-    """Delete the schedule of a removed mower."""
+    """Delete the schedule and the log of a removed mower."""
     await schedule_store(hass, entry.entry_id).async_remove()
+    if uses_cloud(entry):
+        await hass.async_add_executor_job(delete_log, log_path(hass, entry))
